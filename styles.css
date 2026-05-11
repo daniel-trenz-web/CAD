@@ -1,0 +1,234 @@
+:root {
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --panel-border: #d8dbe0;
+  --text: #1f2328;
+  --text-muted: #5b6470;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --danger: #dc2626;
+  --canvas-bg: #fafbfc;
+  --canvas-grid: #e3e6eb;
+  --canvas-grid-major: #c5cad3;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: 44px 1fr;
+  height: 100vh;
+}
+
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--panel-border);
+  user-select: none;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--accent);
+}
+#topbar .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#topbar button {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+}
+#topbar button:hover { background: var(--accent-soft); }
+#topbar .toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+#topbar .toggle input[type="number"] {
+  width: 48px;
+  padding: 2px 4px;
+  margin-left: 4px;
+  font-size: 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 3px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 76px 1fr 260px;
+  min-height: 0;
+}
+
+#toolbar {
+  background: var(--panel);
+  border-right: 1px solid var(--panel-border);
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#toolbar button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 56px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 11px;
+  padding: 4px;
+}
+#toolbar button span {
+  font-size: 22px;
+  line-height: 1;
+}
+#toolbar button em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+#toolbar button:hover { background: var(--accent-soft); }
+#toolbar button.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#toolbar button.active em { color: var(--accent); }
+
+#canvas-wrap {
+  position: relative;
+  background: var(--canvas-bg);
+  overflow: hidden;
+}
+#cad {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+#cad.tool-select { cursor: default; }
+#cad.tool-pan { cursor: grab; }
+#cad.tool-pan.dragging { cursor: grabbing; }
+#cad.tool-erase { cursor: not-allowed; }
+#cad.tool-text { cursor: text; }
+
+#status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 16px;
+  padding: 4px 12px;
+  background: rgba(255,255,255,0.85);
+  border-top: 1px solid var(--panel-border);
+  font-size: 11px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+#status-hint { color: var(--accent); font-weight: 600; flex: 1; }
+
+#props {
+  background: var(--panel);
+  border-left: 1px solid var(--panel-border);
+  padding: 12px;
+  overflow-y: auto;
+}
+#props h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+#props-content .empty {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#props-content .empty em { color: var(--text); font-style: normal; font-weight: 600; }
+#props-content .field {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 6px;
+}
+#props-content .field label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+#props-content .field input,
+#props-content .field select {
+  width: 100%;
+  padding: 3px 6px;
+  font-size: 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 3px;
+  background: white;
+}
+#props-content .field input[type="color"] { padding: 0; height: 24px; }
+#props-content .group {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--panel-border);
+}
+#props-content .group:last-child { border-bottom: none; }
+#props-content .group h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--accent);
+}
+#props-content .btn-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+#props-content button {
+  flex: 1;
+  padding: 4px 8px;
+  font-size: 12px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  border-radius: 4px;
+  cursor: pointer;
+}
+#props-content button:hover { background: var(--accent-soft); }
+#props-content button.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+#props-content button.danger:hover { background: #fee2e2; }
+#props-content .selection-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}

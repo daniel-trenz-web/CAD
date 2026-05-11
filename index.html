@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAD Raumplaner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <span class="brand">CAD Raumplaner</span>
+      <div class="actions">
+        <button data-action="new" title="Neuer Plan">Neu</button>
+        <button data-action="undo" title="Rückgängig (Strg+Z)">↶</button>
+        <button data-action="redo" title="Wiederholen (Strg+Y)">↷</button>
+        <button data-action="save" title="Speichern (Strg+S)">Speichern</button>
+        <button data-action="load" title="Laden (Strg+O)">Laden</button>
+        <button data-action="export-svg" title="Als SVG exportieren">SVG</button>
+        <button data-action="export-png" title="Als PNG exportieren">PNG</button>
+        <button data-action="zoom-fit" title="Einpassen (F)">⤢</button>
+        <label class="toggle"><input type="checkbox" id="opt-autodim" checked> Auto&shy;bemaßung</label>
+        <label class="toggle"><input type="checkbox" id="opt-ortho" checked> Ortho</label>
+        <label class="toggle"><input type="checkbox" id="opt-snap-grid" checked> Raster</label>
+        <label class="toggle"><input type="checkbox" id="opt-snap-endpoint" checked> Endpunkt</label>
+        <label class="toggle"><input type="checkbox" id="opt-snap-wall" checked> Wand</label>
+        <label class="toggle">Wandstärke
+          <input type="number" id="opt-wall-thickness" value="24" min="5" max="100" step="1"> cm
+        </label>
+      </div>
+    </header>
+    <main>
+      <aside id="toolbar">
+        <button data-tool="select" class="active" title="Auswählen (V)"><span>⬚</span><em>Auswahl</em></button>
+        <button data-tool="wall" title="Wand zeichnen (W)"><span>▮</span><em>Wand</em></button>
+        <button data-tool="door" title="Tür einfügen (D)"><span>⌐</span><em>Tür</em></button>
+        <button data-tool="window" title="Fenster einfügen (F)"><span>▭</span><em>Fenster</em></button>
+        <button data-tool="polyline" title="Polylinie (L)"><span>∠</span><em>Linie</em></button>
+        <button data-tool="rectangle" title="Rechteck (R)"><span>▢</span><em>Rechteck</em></button>
+        <button data-tool="circle" title="Kreis (C)"><span>○</span><em>Kreis</em></button>
+        <button data-tool="text" title="Text (T)"><span>A</span><em>Text</em></button>
+        <button data-tool="dimension" title="Manuelle Bemaßung (M)"><span>↔</span><em>Maß</em></button>
+        <button data-tool="erase" title="Löschen (X)"><span>✕</span><em>Löschen</em></button>
+      </aside>
+      <div id="canvas-wrap">
+        <canvas id="cad"></canvas>
+        <div id="status">
+          <span id="status-coords">0,0</span>
+          <span id="status-tool">Werkzeug: Auswahl</span>
+          <span id="status-hint"></span>
+          <span id="status-zoom">100%</span>
+        </div>
+      </div>
+      <aside id="props">
+        <h3>Eigenschaften</h3>
+        <div id="props-content">
+          <p class="empty">Kein Element ausgewählt.<br><br>
+          <strong>Tipps:</strong><br>
+          • <em>W</em> – Wand zeichnen, mehrere Klicks für Kette, Esc beendet<br>
+          • <em>D/F</em> – Tür/Fenster auf eine Wand klicken<br>
+          • <em>V</em> – Auswahl, mit Maus ziehen<br>
+          • <em>Mausrad</em> – Zoomen, mittlere Maustaste oder Leertaste+Maus – Verschieben<br>
+          • <em>Strg+Z/Y</em> – Rückgängig/Wiederholen</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <input type="file" id="file-input" accept=".cadplan,application/json" style="display:none">
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
