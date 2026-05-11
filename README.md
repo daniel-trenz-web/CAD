@@ -53,12 +53,16 @@ und erlaubt direkte Bearbeitung (Wandlänge/-stärke, Türbreite, Anschlag, …)
 
 ## Datei starten
 
-Da das Projekt ECMAScript-Module verwendet, muss `index.html` über einen
-HTTP-Server geöffnet werden (nicht per `file://`).
+Einfach `index.html` per Doppelklick im Browser öffnen. Kein Server, keine
+Installation. `cad.js` (das fertige Bundle) und `styles.css` müssen
+neben `index.html` liegen.
+
+## Quelle bearbeiten
+
+Die `src/`-Module sind die bearbeitbare Quelle. Nach Änderungen Bundle neu bauen:
 
 ```bash
-python3 -m http.server 8000
-# dann http://localhost:8000 öffnen
+node build.js   # erzeugt cad.js neu
 ```
 
 ## Technik
